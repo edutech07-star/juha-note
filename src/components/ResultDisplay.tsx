@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import FigureView from "@/components/FigureView";
 
 export interface AnalysisResult {
   topic: string;
@@ -74,9 +75,10 @@ export default function ResultDisplay({ result }: ResultDisplayProps) {
             <div key={i} className="bg-black/40 rounded-lg p-4 border border-gray-800">
               <p className="text-sm text-gray-400 mb-1">문제 {i + 1}</p>
               <p className="text-gray-100 text-sm leading-relaxed mb-3">{p.question}</p>
+              <FigureView problemText={p.question} />
               <button
                 onClick={() => toggleSimilar(i)}
-                className="neon-btn px-4 py-1.5 rounded-md text-xs"
+                className="neon-btn px-4 py-1.5 rounded-md text-xs mt-3"
               >
                 {revealedSimilar.has(i) ? "정답 숨기기" : "정답 보기"}
               </button>
